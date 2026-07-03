@@ -1,0 +1,40 @@
+{
+  "name": "AI Agency Pricing & Packaging Guide",
+  "slug": "ai-agency-pricing-guide",
+  "version": "1.0.0",
+  "created": "2026-07-03",
+  "category": "guide",
+  "format": "5-module guide + 5 templates + cheat sheets",
+  "word_count": 8200,
+  "standalone_price": 17,
+  "bundle_price": 37,
+  "target_audience": "AI automation agency owners, freelance AI consultants, SaaS resellers",
+  "unique_value": "Complete pricing psychology + packaging framework + objection scripts + 7 hybrid retainer models + all templates — proprietary frameworks not available elsewhere",
+  "products_in_bundle": [
+    "AI Revenue Toolkit",
+    "Cold Email Swipe File PRO",
+    "Agency Proposal Builder",
+    "AI Agency Growth Playbook",
+    "AI Chatbot Playbook",
+    "Client Discovery Prompt Pack",
+    "AI Agency Pricing & Packaging Guide"
+  ],
+  "deployment_status": "not_deployed",
+  "landing_page": null,
+  "github_repo": null,
+  "tags": ["pricing", "packaging", "agency", "revenue", "retainer", "value-based-pricing"],
+  "modules": [
+    "Module 1: The Psychology of AI Service Pricing",
+    "Module 2: The 3-Tier Packaging Framework",
+    "Module 3: Value-Based Pricing for AI Automation",
+    "Module 4: The Retainer + Project Hybrid Model",
+    "Module 5: Pricing Page Copy, Objections & Scaling"
+  ],
+  "templates_included": [
+    "Value Discovery Call Script",
+    "Pricing Proposal One-Pager",
+    "Scope Creep Email Template",
+    "Quarterly Price Increase Letter",
+    "Weekly Retainer Value Report"
+  ]
+}

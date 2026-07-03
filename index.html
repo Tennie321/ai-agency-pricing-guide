@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Pricing & Packaging Guide — Stop Leaving Money on the Table</title>
+    <meta name="description" content="5-module framework covering pricing psychology, 3-tier packaging, value-based pricing, 7 hybrid retainer models, and pricing page conversion. Includes 5 templates + cheat sheets. $17 standalone, $37 bundle.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b8;
+            --accent-1: #6c5ce7;
+            --accent-2: #00cec9;
+            --accent-3: #fd79a8;
+            --gradient-1: linear-gradient(135deg, #6c5ce7, #00cec9);
+            --gradient-2: linear-gradient(135deg, #fd79a8, #6c5ce7);
+            --gradient-hero: linear-gradient(135deg, #6c5ce7 0%, #00cec9 50%, #fd79a8 100%);
+            --border-color: rgba(108, 92, 231, 0.2);
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(108,92,231,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 20%, rgba(0,206,201,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(253,121,168,0.06) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite alternate;
+        }
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236c5ce7' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        @keyframes bgShift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(2%, 2%) rotate(3deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 100px;
+            background: rgba(108,92,231,0.15);
+            border: 1px solid rgba(108,92,231,0.3);
+            color: var(--accent-2);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: var(--radius-sm);
+            background: var(--gradient-1);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108,92,231,0.4);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border: 1px solid rgba(108,92,231,0.4);
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-1);
+            background: rgba(108,92,231,0.1);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 40px 0;
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px; }
+
+        /* Pain Points */
+        .pain-section {
+            padding: 60px 0;
+        }
+        .section-label {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 100px;
+            background: rgba(253,121,168,0.1);
+            border: 1px solid rgba(253,121,168,0.2);
+            color: var(--accent-3);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 640px;
+            margin-bottom: 40px;
+        }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .pain-card {
+            padding: 28px;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .pain-card:hover { transform: translateY(-4px); border-color: rgba(108,92,231,0.4); }
+        .pain-icon { font-size: 2rem; margin-bottom: 12px; }
+        .pain-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .pain-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Module Cards */
+        .modules-section {
+            padding: 80px 0;
+        }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .module-card {
+            padding: 32px;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .module-card:hover { transform: translateY(-4px); border-color: rgba(0,206,201,0.3); }
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-1);
+        }
+        .module-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .module-card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .module-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+        .module-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .module-tag {
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: rgba(108,92,231,0.1);
+            border: 1px solid rgba(108,92,231,0.2);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        /* What's Inside */
+        .inside-section {
+            padding: 60px 0;
+        }
+        .inside-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+        .inside-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+        .inside-check { color: var(--accent-2); font-weight: 700; font-size: 1.1rem; flex-shrink: 0; }
+        .inside-item span { font-size: 0.9rem; }
+
+        /* Pricing */
+        .pricing-section {
+            padding: 80px 0;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            padding: 40px 32px;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .pricing-card.featured {
+            border-color: var(--accent-1);
+            background: linear-gradient(135deg, rgba(108,92,231,0.08), rgba(0,206,201,0.05));
+        }
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            background: var(--gradient-1);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .pricing-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+        .pricing-price { font-size: 3rem; font-weight: 900; margin: 16px 0; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .pricing-original { color: var(--text-secondary); text-decoration: line-through; font-size: 1.1rem; }
+        .pricing-save { display: inline-block; padding: 4px 12px; border-radius: 100px; background: rgba(0,206,201,0.15); color: var(--accent-2); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+        .pricing-features { text-align: left; margin: 24px 0; }
+        .pricing-features li {
+            list-style: none;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-features li::before { content: '✓'; color: var(--accent-2); font-weight: 700; }
+        .pricing-card .btn-primary { width: 100%; justify-content: center; }
+
+        /* Templates */
+        .templates-section {
+            padding: 60px 0;
+        }
+        .template-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .template-item {
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .template-item:hover { border-color: rgba(0,206,201,0.3); }
+        .template-item .pain-icon { font-size: 1.5rem; margin-bottom: 8px; }
+        .template-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .template-item p { color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* FAQ */
+        .faq-section {
+            padding: 80px 0;
+        }
+        .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        details {
+            padding: 24px 28px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        details[open] { border-color: rgba(108,92,231,0.4); }
+        summary {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary::after {
+            content: '+';
+            font-size: 1.3rem;
+            color: var(--accent-1);
+            transition: transform 0.3s;
+        }
+        details[open] summary::after { transform: rotate(45deg); }
+        details p {
+            color: var(--text-secondary);
+            margin-top: 16px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Email Capture */
+        .email-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        .email-box {
+            max-width: 520px;
+            margin: 32px auto 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .email-box input {
+            flex: 1;
+            min-width: 240px;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .email-box input:focus { border-color: var(--accent-1); }
+        .email-box input::placeholder { color: var(--text-secondary); }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--accent-1); text-decoration: none; }
+
+        @media (max-width: 640px) {
+            .hero { padding: 48px 0 32px; }
+            .nav-links { display: none; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .social-proof { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <div class="container">
+        <!-- Nav -->
+        <nav>
+            <span class="logo">PricingGuide</span>
+            <div class="nav-links">
+                <a href="#modules">Modules</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#buy" class="btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Buy Now</a>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge">📊 AI Agency Pricing &amp; Packaging Guide</div>
+            <h1>Stop Leaving 40–60% of Your Revenue on the Table</h1>
+            <p>The complete 5-module framework for pricing AI automation services like a premium consultancy — not a commodity freelancer. Psychology, packaging, value-based pricing, retainer models, and scaling.</p>
+            <div class="hero-cta">
+                <a href="#pricing" class="btn-primary">🚀 Get the Guide — $17</a>
+                <a href="#bundle" class="btn-secondary">📦 Bundle &amp; Save — $37</a>
+            </div>
+        </section>
+
+        <!-- Social Proof -->
+        <div class="social-proof">
+            <div class="stat"><div class="stat-num">8,200+</div><div class="stat-label">Words of Actionable Content</div></div>
+            <div class="stat"><div class="stat-num">5</div><div class="stat-label">Proprietary Frameworks</div></div>
+            <div class="stat"><div class="stat-num">7</div><div class="stat-label">Hybrid Retainer Models</div></div>
+            <div class="stat"><div class="stat-num">5</div><div class="stat-label">Ready-to-Use Templates</div></div>
+        </div>
+
+        <!-- Pain Points -->
+        <section class="pain-section">
+            <div class="section-label">🔥 The Problem</div>
+            <h2 class="section-title">Are You Making These Pricing Mistakes?</h2>
+            <p class="section-sub">Most AI agency owners underprice by 40–60% because they don't have a system. Sound familiar?</p>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">😬</div>
+                    <h3>You Charge by the Hour</h3>
+                    <p>Hourly billing caps your income at 2,000 hours/year. Switch to value-based pricing and multiply your effective rate by 5–10x.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">📉</div>
+                    <h3>Your Packages Confuse Clients</h3>
+                    <p>Bad packaging makes clients compare on price instead of value. The 3-Tier Framework turns feature comparison into investment decisions.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">😰</div>
+                    <h3>You Struggle to Raise Prices</h3>
+                    <p>Existing clients on legacy pricing? The 15% quarterly rule and value report system let you raise prices every quarter without pushback.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">🔄</div>
+                    <h3>Scope Creep Eats Your Margins</h3>
+                    <p>Without the right retainer model, every client expands beyond scope. The 7 hybrid models prevent this with built-in guardrails.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules -->
+        <section class="modules-section" id="modules">
+            <div class="section-label">📖 What You'll Learn</div>
+            <h2 class="section-title">The 5-Module Framework</h2>
+            <p class="section-sub">Each module is packed with frameworks, scripts, and templates you can implement immediately.</p>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-num">Module 01</div>
+                    <h3>The Psychology of AI Service Pricing</h3>
+                    <p>Debunk 3 pricing myths that keep you stuck at commodity rates. Master the anchoring principle and apply the ROI-First Pricing Framework to justify premium rates.</p>
+                    <div class="module-tags">
+                        <span class="module-tag">Pricing Psychology</span>
+                        <span class="module-tag">Anchoring</span>
+                        <span class="module-tag">ROI Framework</span>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 02</div>
+                    <h3>The 3-Tier Packaging Framework</h3>
+                    <p>Structure Good-Better-Best packages that guide clients to the middle tier. Learn the 3:1:3 pricing ratio, the decoy effect, and industry-specific package naming.</p>
+                    <div class="module-tags">
+                        <span class="module-tag">Packaging</span>
+                        <span class="module-tag">Decoy Effect</span>
+                        <span class="module-tag">Tiered Pricing</span>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 03</div>
+                    <h3>Value-Based Pricing for AI Automation</h3>
+                    <p>Convert your $1K projects into $10K engagements. Includes the BOB calculator, the Triple Bind objection handler, and a 5-question value discovery call script.</p>
+                    <div class="module-tags">
+                        <span class="module-tag">Value-Based</span>
+                        <span class="module-tag">BOB Calculator</span>
+                        <span class="module-tag">Objection Handling</span>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 04</div>
+                    <h3>The Retainer + Project Hybrid Model</h3>
+                    <p>7 hybrid models: Setup+Monthly, Quarterly, Outcomes-Share, Tiered Retainer, AI Implementation Management, White-Label, and Lighthouse. Includes scope creep stopper and annual escalator.</p>
+                    <div class="module-tags">
+                        <span class="module-tag">Retainers</span>
+                        <span class="module-tag">Hybrid Models</span>
+                        <span class="module-tag">Scope Management</span>
+                    </div>
+                </div>
+                <div class="module-card">
+                    <div class="module-num">Module 05</div>
+                    <h3>Pricing Page Copy, Objections &amp; Scaling</h3>
+                    <p>10 elements of a converting pricing page. 7 objection scripts that close. A price anchor email sequence. The 15% quarterly price increase rule and a tier-up playbook.</p>
+                    <div class="module-tags">
+                        <span class="module-tag">Copywriting</span>
+                        <span class="module-tag">Scaling</span>
+                        <span class="module-tag">Email Sequences</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's Inside -->
+        <section class="inside-section">
+            <div class="section-label">📦 What's Included</div>
+            <h2 class="section-title">Everything in the Guide</h2>
+            <div class="inside-grid">
+                <div class="inside-item"><span class="inside-check">✓</span><span>5 comprehensive modules (8,200+ words)</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>5 proprietary pricing frameworks</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>7 hybrid retainer/project models</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>3 pricing myths debunked with data</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>ROI-First Pricing Framework</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>3:1:3 Packaging Ratio Rule</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>BOB (Basis of Belief) Calculator</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>Triple Bind Objection Handler</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>Scope Creep Stopper Template</span></div>
+                <div class="inside-item"><span class="inside-check">✓</span><span>15% Quarterly Price Increase System</span></div>
+            </div>
+        </section>
+
+        <!-- Templates -->
+        <section class="templates-section">
+            <div class="section-label">📄 Templates Included</div>
+            <h2 class="section-title">5 Ready-to-Use Templates</h2>
+            <p class="section-sub">Copy, paste, customize. Every template is designed for immediate use with your clients.</p>
+            <div class="template-list">
+                <div class="template-item">
+                    <div class="pain-icon">🎯</div>
+                    <h4>Value Discovery Call Script</h4>
+                    <p>5-question framework that uncovers $10K+ opportunity</p>
+                </div>
+                <div class="template-item">
+                    <div class="pain-icon">📄</div>
+                    <h4>Pricing Proposal One-Pager</h4>
+                    <p>Clean, professional pricing proposal layout</p>
+                </div>
+                <div class="template-item">
+                    <div class="pain-icon">🛡️</div>
+                    <h4>Scope Creep Email Template</h4>
+                    <p>Professional scope boundary conversation starter</p>
+                </div>
+                <div class="template-item">
+                    <div class="pain-icon">📈</div>
+                    <h4>Quarterly Price Increase Letter</h4>
+                    <p>Value-justified price increase communication</p>
+                </div>
+                <div class="template-item">
+                    <div class="pain-icon">📊</div>
+                    <h4>Weekly Retainer Value Report</h4>
+                    <p>Prove your worth every week automatically</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing-section" id="pricing">
+            <div class="section-label">💰 Pricing</div>
+            <h2 class="section-title">Invest in Your Pricing System</h2>
+            <p class="section-sub">A single price increase covers this investment 10x over.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Standalone Guide</div>
+                    <div class="pricing-price">$17</div>
+                    <div class="pricing-save">Single purchase</div>
+                    <ul class="pricing-features">
+                        <li>5 complete modules (8,200+ words)</li>
+                        <li>5 proprietary frameworks</li>
+                        <li>5 ready-to-use templates</li>
+                        <li>Pricing cheat sheet</li>
+                        <li>Instant PDF download</li>
+                        <li>Free updates</li>
+                    </ul>
+                    <a href="#" class="btn-primary">Buy Now — $17</a>
+                </div>
+                <div class="pricing-card featured" id="bundle">
+                    <div class="pricing-name">AI Revenue Toolkit Bundle</div>
+                    <div class="pricing-original">$58</div>
+                    <div class="pricing-price">$37</div>
+                    <div class="pricing-save">Save 36%</div>
+                    <ul class="pricing-features">
+                        <li>AI Agency Pricing &amp; Packaging Guide</li>
+                        <li>Cold Email Swipe File PRO (60 templates)</li>
+                        <li>AI Agency Growth Playbook</li>
+                        <li>AI Chatbot Playbook</li>
+                        <li>Client Discovery Prompt Pack</li>
+                        <li>Agency Proposal Builder</li>
+                        <li>All future product updates</li>
+                    </ul>
+                    <a href="#" class="btn-primary">Buy Bundle — $37</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq">
+            <div class="section-label">❓ FAQ</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>Who is this guide for?</summary>
+                    <p>AI automation agency owners, freelance AI consultants, and SaaS resellers who want to move from hourly or fixed project pricing to value-based, premium pricing that reflects the actual ROI they deliver. Whether you're doing $2K/month or $50K/month, these frameworks scale.</p>
+                </details>
+                <details>
+                    <summary>What format is the guide in?</summary>
+                    <p>The guide is a detailed Markdown document (8,200+ words) that's easy to read, search, and copy from. It includes 5 ready-to-use templates, a pricing cheat sheet, and framework diagrams. You'll also get a product.json manifest for easy product management.</p>
+                </details>
+                <details>
+                    <summary>How is this different from free pricing advice online?</summary>
+                    <p>This isn't generic "charge what you're worth" advice. It's a complete system — specific frameworks (ROI-First Pricing, BOB Calculator, 3:1:3 Ratio, Triple Bind Handler), battle-tested scripts (value discovery call, scope creep email, price increase letter), and 7 specific hybrid retainer models you can implement today.</p>
+                </details>
+                <details>
+                    <summary>Can I get a refund if it doesn't work?</summary>
+                    <p>Yes — if you implement the frameworks from any 2 modules and don't see a pricing improvement within 60 days, email us for a full refund. We're confident this works because these are the exact frameworks we use.</p>
+                </details>
+                <details>
+                    <summary>What's in the AI Revenue Toolkit Bundle?</summary>
+                    <p>The bundle includes 7 products: Pricing Guide ($17), Cold Email Swipe File PRO ($19), Agency Proposal Builder ($17), AI Agency Growth Playbook ($17), AI Chatbot Playbook ($17), and Client Discovery Prompt Pack ($14). Total value: $58. Bundle price: $37 — you save 36%.</p>
+                </details>
+                <details>
+                    <summary>How do I get the templates?</summary>
+                    <p>The templates are included directly in the guide file. Each template has clear usage instructions and placeholders you can customize for your specific services and clients.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Email Capture -->
+        <section class="email-section">
+            <div class="section-label">📬 Stay Updated</div>
+            <h2 class="section-title">Get Free Pricing Tips &amp; New Products</h2>
+            <p class="section-sub">Join the list — no spam, just actionable pricing strategies for AI agency owners.</p>
+            <div class="email-box">
+                <input type="email" placeholder="your@email.com">
+                <a href="#" class="btn-primary">Subscribe</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a>. All rights reserved.</p>
+            <p style="margin-top: 8px;">Built for AI agency owners who charge what they're worth.</p>
+        </footer>
+    </div>
+</body>
+</html>
