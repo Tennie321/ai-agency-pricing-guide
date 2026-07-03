@@ -19,9 +19,9 @@
     "Client Discovery Prompt Pack",
     "AI Agency Pricing & Packaging Guide"
   ],
-  "deployment_status": "not_deployed",
-  "landing_page": null,
-  "github_repo": null,
+  "deployment_status": "deployed",
+  "landing_page": "https://tennie321.github.io/ai-agency-pricing-guide/",
+  "github_repo": "https://github.com/Tennie321/ai-agency-pricing-guide",
   "tags": ["pricing", "packaging", "agency", "revenue", "retainer", "value-based-pricing"],
   "modules": [
     "Module 1: The Psychology of AI Service Pricing",
